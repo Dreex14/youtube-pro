@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" data-ytpro="on cols4 hideShorts hidePlayables hideCommunity hidePromos hideMixes hideMiniGuide hideVoice hideCreate hideShortsSearch hideShortsWatch hideProducts hideShelves">
+<head><meta charset="utf-8"><title>Fixture CSS</title>
+<link rel="stylesheet" href="../src/content/youtube.css">
+<style>body{font:14px sans-serif} #result{white-space:pre;font-family:monospace;padding:8px;background:#eee}</style></head>
+<body>
+<ytd-masthead><div id="buttons">
+  <ytd-button-renderer id="voice-search-button" data-t="voz">voz</ytd-button-renderer>
+  <ytd-topbar-menu-button-renderer data-t="crear"><button aria-label="Crear">c</button></ytd-topbar-menu-button-renderer>
+  <ytd-topbar-menu-button-renderer data-t="notif" ><button aria-label="Notificaciones">n</button></ytd-topbar-menu-button-renderer>
+</div></ytd-masthead>
+<ytd-mini-guide-renderer data-t="miniguia">mini</ytd-mini-guide-renderer>
+
+<ytd-browse page-subtype="home"><ytd-rich-grid-renderer>
+  <ytd-rich-item-renderer data-t="video-normal"><a href="/watch?v=aaaaaaaaaaa">v</a></ytd-rich-item-renderer>
+  <ytd-rich-item-renderer data-t="short-item"><ytm-shorts-lockup-view-model><a href="/shorts/xyz">s</a></ytm-shorts-lockup-view-model></ytd-rich-item-renderer>
+  <ytd-rich-section-renderer data-t="short-shelf"><ytd-rich-shelf-renderer is-shorts><ytd-reel-shelf-renderer></ytd-reel-shelf-renderer></ytd-rich-shelf-renderer></ytd-rich-section-renderer>
+  <ytd-rich-section-renderer data-t="playables"><a href="/playables/abc">j</a></ytd-rich-section-renderer>
+  <ytd-rich-section-renderer data-t="comunidad"><ytd-post-renderer>p</ytd-post-renderer></ytd-rich-section-renderer>
+  <ytd-rich-section-renderer data-t="banner"><ytd-statement-banner-renderer>b</ytd-statement-banner-renderer></ytd-rich-section-renderer>
+  <ytd-rich-item-renderer data-t="mix"><a href="/watch?v=bbbbbbbbbbb&list=RDbbbbbbbbbbb&start_radio=1">m</a></ytd-rich-item-renderer>
+  <ytd-rich-item-renderer data-t="video-otro"><a href="/watch?v=ccccccccccc">v2</a></ytd-rich-item-renderer>
+</ytd-rich-grid-renderer></ytd-browse>
+
+<ytd-browse page-subtype="channels"><ytd-rich-grid-renderer>
+  <ytd-rich-item-renderer data-t="CANAL-short-debe-verse"><ytm-shorts-lockup-view-model><a href="/shorts/q">s</a></ytm-shorts-lockup-view-model></ytd-rich-item-renderer>
+</ytd-rich-grid-renderer></ytd-browse>
+
+<ytd-search>
+  <ytd-video-renderer data-t="busq-video"><a href="/watch?v=ddddddddddd">v</a></ytd-video-renderer>
+  <ytd-video-renderer data-t="busq-short"><a href="/shorts/zzz">s</a></ytd-video-renderer>
+  <ytd-reel-shelf-renderer data-t="busq-reel">r</ytd-reel-shelf-renderer>
+  <ytd-shelf-renderer data-t="busq-estante">e</ytd-shelf-renderer>
+</ytd-search>
+
+<ytd-watch-flexy>
+  <ytd-compact-video-renderer data-t="lateral-video"><a href="/watch?v=eeeeeeeeeee">v</a></ytd-compact-video-renderer>
+  <ytd-compact-video-renderer data-t="lateral-short"><a href="/shorts/s1">s</a></ytd-compact-video-renderer>
+  <ytd-compact-video-renderer data-t="lateral-mix"><a href="/watch?v=f&list=RDf&start_radio=1">m</a></ytd-compact-video-renderer>
+  <ytd-merch-shelf-renderer data-t="merch">m</ytd-merch-shelf-renderer>
+</ytd-watch-flexy>
+<div id="result">…</div>
+<script>
+const vis = [...document.querySelectorAll('[data-t]')].map(e => `${getComputedStyle(e).display === 'none' ? 'OCULTO ' : 'visible'}  ${e.dataset.t}`);
+document.getElementById('result').textContent = vis.join('\n');
+</script>
+</body></html>

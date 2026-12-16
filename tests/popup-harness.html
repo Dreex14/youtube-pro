@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Pro</title>
+  <link rel="stylesheet" href="../popup/popup.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="../icons/icon48.png" alt="" width="32" height="32">
+    <div class="title">
+      <strong>YouTube Pro</strong>
+      <span id="version" class="muted"></span>
+    </div>
+    <label class="switch master" title="Activar o desactivar toda la extensión">
+      <input type="checkbox" id="master">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <nav id="tabs" class="tabs" role="tablist" aria-label="Categorías"></nav>
+  <main id="panel" class="panel" role="tabpanel"></main>
+
+  <footer class="foot">
+    <button id="reset" type="button" class="btn ghost">Restaurar</button>
+    <button id="export" type="button" class="btn ghost">Exportar</button>
+    <button id="import" type="button" class="btn ghost">Importar</button>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+    <span id="toast" class="toast" role="status" aria-live="polite"></span>
+  </footer>
+
+  <script>
+/* Arnés de pruebas: simula chrome.* en memoria para ver el panel fuera de la extensión. */
+window.__store = {};
+window.chrome = {
+  runtime: { getManifest: () => ({ version: '1.0.11' }), sendMessage: async () => ({ ok: true }) },
+  storage: { local: {
+    get: async (k) => (typeof k === 'string' ? { [k]: window.__store[k] } : window.__store),
+    set: async (o) => { Object.assign(window.__store, o); }, remove: async () => {} } },
+  permissions: { request: async () => true, remove: async () => true }
+};
+</script>
+<script src="../src/shared/defaults.js"></script>
+  <script src="../popup/popup.js"></script>
+</body>
+</html>

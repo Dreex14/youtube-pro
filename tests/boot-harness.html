@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Arranque</title>
+<link rel="stylesheet" href="../src/content/youtube.css"></head><body>
+<ytd-app><ytd-browse page-subtype="home"><ytd-rich-grid-renderer></ytd-rich-grid-renderer></ytd-browse></ytd-app>
+<pre id="out"></pre>
+<script>
+window.__errors=[];window.addEventListener('error',e=>window.__errors.push(e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno));
+const store={};
+window.chrome={runtime:{sendMessage(m,cb){cb&&cb({ok:false})},lastError:null,id:'x'},
+ storage:{local:{get(k,cb){cb({[k]:store[k]})},set(o){Object.assign(store,o)}},onChanged:{addListener(f){window.__onChanged=f}}}};
+</script>
+<script src="../src/shared/defaults.js"></script>
+<script src="../src/shared/lang.js"></script>
+<script src="../src/main/player.js"></script>
+<script src="../src/content/core.js"></script>
+<script src="../src/content/features/watched.js"></script>
+<script src="../src/content/features/channel.js"></script>
+<script src="../src/content/features/links.js"></script>
+<script src="../src/content/features/dates.js"></script>
+<script src="../src/content/features/theater.js"></script>
+<script src="../src/content/features/langmenu.js"></script>
+<script src="../src/content/features/dislikes.js"></script>
+<script src="../src/content/index.js"></script>
+</body></html>
